@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupReel();
   setupShowcase();
   setupReveal();
+  setupLens();
   setupServiceNav();
   setYear();
 });
@@ -154,11 +155,8 @@ function setupReveal() {
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const targets = document.querySelectorAll(
-    ".service__media, .service__text > :not(.treatments), .treatments li, .handpieces > h3, .handpieces__group, .handpiece, .tile"
+    ".service__media, .service__text > :not(.treatments), .treatments li, .tile"
   );
-
-  // pathLength = 1 permite "dibujar" cualquier trazo con la misma animación
-  document.querySelectorAll('.handpiece__lens g[fill="none"] > *').forEach((el) => el.setAttribute("pathLength", 1));
 
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
@@ -169,9 +167,38 @@ function setupReveal() {
   }, { rootMargin: "0px 0px -12% 0px" });
 
   targets.forEach((el) => {
-    el.classList.add("reveal");
+    // Las fotos no se ocultan: solo pasan de desenfocadas a nítidas
+    el.classList.add(el.matches(".service__media, .tile") ? "reveal-photo" : "reveal");
     observer.observe(el);
   });
+}
+
+/* ---------- Láser: lente grande ----------
+   Copia el dibujo de cada puntera al lente y muestra el de la que cruza el centro de la pantalla. */
+function setupLens() {
+  const lens = document.querySelector(".lens");
+  if (!lens || !("IntersectionObserver" in window)) return;
+
+  const items = [...document.querySelectorAll(".handpiece")];
+  const drawings = items.map((item) => {
+    const svg = item.querySelector("svg").cloneNode(true);
+    // pathLength = 1 permite "dibujar" cualquier trazo con la misma animación
+    svg.querySelectorAll('g[fill="none"] > *').forEach((el) => el.setAttribute("pathLength", 1));
+    lens.appendChild(svg);
+    return svg;
+  });
+
+  function show(index) {
+    [items, drawings].forEach((list) => list.forEach((el, i) => el.classList.toggle("is-active", i === index)));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) show(items.indexOf(entry.target)); });
+  }, { rootMargin: "-55% 0px -45% 0px" });
+
+  lens.parentElement.classList.add("has-lens");
+  show(0);
+  items.forEach((item) => observer.observe(item));
 }
 
 /* ---------- Barra de servicios: resaltar la sección visible ---------- */

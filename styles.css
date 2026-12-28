@@ -488,51 +488,55 @@ p  { margin: 0 0 1em; }
 .treatments li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .service--dark .treatments li { border-color: rgba(255, 255, 255, .16); }
 
-/* Punteras del equipo láser: cada lente (dermatoscopio) dibuja lo que trata */
-.handpieces { margin-top: clamp(48px, 6vw, 76px); }
-.handpieces > h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 0; text-wrap: balance; }
-.handpieces__group { margin: 28px 0 12px; font-size: 1.05rem; font-weight: 500; color: var(--caramel-deep); }
-.handpieces__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
-.handpiece { display: flex; flex-direction: column; gap: 26px; padding: 28px 24px 26px; }
-.handpiece > div { display: flex; flex-direction: column; flex: 1; }
-.handpiece__lens { width: 116px; height: 116px; flex-shrink: 0; }
+/* Punteras del equipo láser: un lente (dermatoscopio) fijo que dibuja lo que trata
+   la puntera que se está leyendo. En pantallas pequeñas cada una lleva su propio lente. */
+#laser { padding-bottom: 0; }
+.handpieces { margin-top: clamp(52px, 6.5vw, 84px); padding: clamp(56px, 7vw, 96px) 0; background: var(--cacao); color: #fff; }
+.handpieces h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin: 0; text-wrap: balance; }
+.handpieces__grid { --lens: min(38vw, 58vh, 460px); display: grid; grid-template-columns: var(--lens) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); }
+.handpieces__list { list-style: none; margin: 0; padding: 0; }
+.lens {
+  position: sticky;
+  top: calc(50vh - var(--lens) / 2 + 66px);
+  width: var(--lens);
+  height: var(--lens);
+  margin-top: 40px;
+  color: #EBC29A;
+}
+.lens::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #8A6244, #563D2D 48%, #3B2B24 82%); }
+.lens svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; }
+.lens svg.is-active { opacity: 1; }
+.lens g[stroke-width] { stroke-width: 1; }
+.handpiece { padding: clamp(34px, 4.4vw, 56px) 0; transition: opacity .4s; }
+.handpiece h4 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 400; line-height: 1.05; letter-spacing: -.01em; }
+.handpiece__use { max-width: 34ch; margin: 0 0 12px; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.handpiece__tech { margin: 0; color: var(--rose); font-size: .95rem; }
+.handpiece__lens { display: none; color: #EBC29A; }
 .handpiece__scale { fill: none; stroke: currentColor; stroke-width: 3; stroke-dasharray: 1 4.906; opacity: .7; }
-.handpiece h5 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; line-height: 1.1; }
-.handpiece__use { margin: 0 0 18px; line-height: 1.5; }
-.handpiece__tech { margin: auto 0 0; font-size: .88rem; line-height: 1.4; }
-.handpieces__list--laser .handpiece { background: var(--cacao); color: #fff; }
-.handpieces__list--laser .handpiece__lens { color: #E3B78C; }
-.handpieces__list--laser .handpiece__glass { fill: rgba(227, 183, 140, .14); }
-.handpieces__list--laser .handpiece__tech { color: var(--rose); }
-/* La única de luz pulsada ocupa todo el ancho, en horizontal */
-.handpieces__list--luz { grid-template-columns: minmax(0, 1fr); }
-.handpieces__list--luz .handpiece { flex-direction: row; align-items: center; background: var(--rose-tint); }
-.handpieces__list--luz .handpiece__lens { color: var(--caramel); }
-.handpieces__list--luz .handpiece__glass { fill: #fff; }
-.handpieces__list--luz .handpiece__tech { color: var(--ink-soft); }
+.handpiece__glass { fill: rgba(235, 194, 154, .16); }
+.lens .handpiece__glass { fill: none; }
+.has-lens .handpiece:not(.is-active) { opacity: .6; }
 
 /* ---------- Aparición al bajar (script.js: setupReveal) ----------
    .reveal solo la pone el script: sin JavaScript o con movimiento reducido todo se ve normal. */
 .reveal { opacity: 0; }
 .reveal.is-in { opacity: 1; animation: rise .8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) both; }
-.service__media.reveal.is-in { animation: wipe 1.2s cubic-bezier(.65, 0, .2, 1) both; }
-@keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-/* El lente de cada puntera se dibuja al aparecer y su escala gira despacio */
-.reveal .handpiece__scale { transform-origin: 50px 50px; animation: lens-turn 50s linear infinite; }
-.reveal.is-in .handpiece__lens [pathLength] { stroke-dasharray: 1; animation: lens-draw 1.8s ease-out calc(var(--delay, 0s) + .35s) both; }
-.reveal.is-in .handpiece__lens g[fill="currentColor"] > * { transform-box: fill-box; transform-origin: center; animation: lens-dot .7s cubic-bezier(.3, 1.4, .5, 1) calc(var(--delay, 0s) + .6s) both; }
-.reveal.is-in .handpiece__lens g[fill="currentColor"] > :nth-child(even) { animation-delay: calc(var(--delay, 0s) + .9s); }
-@keyframes lens-turn { to { transform: rotate(360deg); } }
-@keyframes lens-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes lens-dot { from { transform: scale(0); } }
-/* Las fotos de servicios se desplazan un poco dentro de su marco al hacer scroll */
+/* Fotos: están desde el primer momento, desenfocadas, y se enfocan como un lente */
+.reveal-photo img { filter: blur(16px); transition: filter 1s ease-out, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.reveal-photo:not(.is-in) img { transform: scale(1.08); } /* esconde el borde lavado del desenfoque */
+.reveal-photo.is-in img { filter: blur(0); }
+@media print { .reveal { opacity: 1; } .reveal-photo img { filter: none; } }
+
+/* El dibujo del lente se traza cuando le toca a su puntera */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .service__media img { animation: photo-drift linear both; animation-timeline: view(); }
-  }
+  .lens .handpiece__scale { transform-origin: 50px 50px; animation: lens-turn 60s linear infinite; }
+  .lens .is-active [pathLength] { stroke-dasharray: 1.05; animation: lens-draw 1.4s ease-out both; }
+  .lens .is-active g[fill="currentColor"] > * { transform-box: fill-box; transform-origin: center; animation: lens-dot .6s cubic-bezier(.3, 1.4, .5, 1) .15s both; }
+  .lens .is-active g[fill="currentColor"] > :nth-child(even) { animation-delay: .35s; }
 }
-@keyframes photo-drift { from { transform: scale(1.16) translateY(-6%); } to { transform: scale(1.16) translateY(6%); } }
-@media print { .reveal { opacity: 1; } }
+@keyframes lens-turn { to { transform: rotate(360deg); } }
+@keyframes lens-draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes lens-dot { from { transform: scale(0); } }
 
 /* ---------- Casos de mejora en el Inicio: vitrina ---------- */
 .showcase { background: var(--cacao); color: #fff; padding: clamp(60px, 8vw, 108px) 0; }
@@ -676,10 +680,6 @@ p  { margin: 0 0 1em; }
   .nav__link.is-active::after { left: 9px; right: 9px; }
 }
 
-@media (max-width: 1100px) {
-  .handpieces__list--laser { grid-template-columns: 1fr 1fr; }
-}
-
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -737,6 +737,13 @@ p  { margin: 0 0 1em; }
   .profile__photo { max-width: 420px; margin-right: 8%; }
 
   .tiles { grid-template-columns: 1fr 1fr; }
+  .handpieces__grid { grid-template-columns: minmax(0, 1fr); }
+  .lens { display: none; }
+  .handpieces__list { margin-top: 18px; }
+  .handpiece { display: flex; align-items: flex-start; gap: 32px; padding: 26px 0; }
+  .handpiece h4 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin-bottom: 8px; }
+  .handpiece__lens { display: block; flex-shrink: 0; width: 140px; height: 140px; }
+  .has-lens .handpiece:not(.is-active) { opacity: 1; }
   .showcase__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "tabs" "stage" "cta"; }
   .showcase__tabs { flex-direction: row; flex-wrap: wrap; gap: 0 clamp(14px, 4.5vw, 30px); margin: 24px 0 22px; border: 0; }
   .showcase__tab { padding: 8px 0; border-bottom: 2px solid transparent; font-size: clamp(1.15rem, 5.4vw, 1.6rem); }
@@ -769,12 +776,9 @@ p  { margin: 0 0 1em; }
   .cover__media::after { background: linear-gradient(0deg, rgba(46, 36, 33, .9) 0%, rgba(46, 36, 33, .55) 60%, rgba(46, 36, 33, .25) 100%); }
   .logo img { height: 34px; }
   body { font-size: 16px; }
-  .treatments,
-  .handpieces__list--laser { grid-template-columns: 1fr; }
-  .handpiece { flex-direction: row; gap: 18px; padding: 22px 20px; }
-  .handpiece__lens { width: 84px; height: 84px; }
-  .handpiece h5 { font-size: 1.5rem; margin-bottom: 6px; }
-  .handpiece__use { margin-bottom: 10px; }
+  .treatments { grid-template-columns: 1fr; }
+  .handpiece { gap: 18px; }
+  .handpiece__lens { width: 88px; height: 88px; }
   .creds div { grid-template-columns: 1fr; gap: 2px; }
   .footer-grid { grid-template-columns: 1fr; }
   .cases { grid-template-columns: 1fr; }
