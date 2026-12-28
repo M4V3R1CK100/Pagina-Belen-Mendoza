@@ -212,51 +212,44 @@
       </div>
     </section>
 
-    <!-- ================= CASOS DE MEJORA (selección; todos están en casos.html) ================= -->
-    <section class="section" id="casos">
-      <div class="container">
-        <div class="section-intro">
+    <!-- ================= CASOS DE MEJORA (selección; todos están en casos.html) =================
+         Para cambiar un caso: edita su botón en showcase__tabs y su showcase__pair, en el mismo orden. -->
+    <section class="showcase" id="casos">
+      <div class="container showcase__grid">
+        <div class="showcase__head">
           <h2>Casos de mejora</h2>
           <p>Resultados reales de pacientes de la Dra. Belén Mendoza, publicados con su autorización.</p>
         </div>
-
-        <div class="cases cases--home">
-          <article class="case">
-            <div class="case__pair">
-              <figure><img src="assets/img/casos/caso-1-antes.jpg" alt="Acné, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
-              <figure><img src="assets/img/casos/caso-1-despues.jpg" alt="Acné, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
-            </div>
-            <div class="case__body">
-              <h3>Acné</h3>
-            </div>
-          </article>
-          <article class="case">
-            <div class="case__pair">
-              <figure><img src="assets/img/casos/caso-4-antes.jpg" alt="Rosácea, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
-              <figure><img src="assets/img/casos/caso-4-despues.jpg" alt="Rosácea, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
-            </div>
-            <div class="case__body">
-              <h3>Rosácea</h3>
-            </div>
-          </article>
-          <article class="case">
-            <div class="case__pair">
-              <figure><img src="assets/img/casos/caso-8-antes.jpg" alt="Melasma, antes del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Antes</figcaption></figure>
-              <figure><img src="assets/img/casos/caso-8-despues.jpg" alt="Melasma, después del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Después</figcaption></figure>
-            </div>
-            <div class="case__body">
-              <h3>Melasma</h3>
-            </div>
-          </article>
+        <div class="showcase__tabs" role="group" aria-label="Elegir caso">
+          <button type="button" class="showcase__tab is-active" aria-pressed="true">Acné</button>
+          <button type="button" class="showcase__tab" aria-pressed="false">Rosácea</button>
+          <button type="button" class="showcase__tab" aria-pressed="false">Melasma</button>
+          <button type="button" class="showcase__tab" aria-pressed="false">Tiña</button>
         </div>
-
-        <p class="note">Los resultados pueden variar de una persona a otra.</p>
-        <p class="center-link"><a class="btn btn--outline" href="casos">Ver todos los casos</a></p>
+        <div class="showcase__stage">
+          <div class="showcase__pair is-active">
+            <figure><img src="assets/img/casos/caso-1-antes.jpg" alt="Acné, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="assets/img/casos/caso-1-despues.jpg" alt="Acné, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
+          </div>
+          <div class="showcase__pair">
+            <figure><img src="assets/img/casos/caso-4-antes.jpg" alt="Rosácea, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="assets/img/casos/caso-4-despues.jpg" alt="Rosácea, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
+          </div>
+          <div class="showcase__pair">
+            <figure><img src="assets/img/casos/caso-8-antes.jpg" alt="Melasma, antes del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="assets/img/casos/caso-8-despues.jpg" alt="Melasma, después del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Después</figcaption></figure>
+          </div>
+          <div class="showcase__pair">
+            <figure><img src="assets/img/casos/caso-5-antes.jpg" alt="Tiña, antes del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="assets/img/casos/caso-5-despues.jpg" alt="Tiña, después del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Después</figcaption></figure>
+          </div>
+        </div>
+        <p class="showcase__cta"><a class="btn btn--light" href="casos">Ver todos los casos</a></p>
       </div>
     </section>
 
     <!-- ================= NOVEDADES (carrete) ================= -->
-    <section class="section section--tint news" id="noticias">
+    <section class="section news" id="noticias">
       <div class="container">
         <div class="section-intro">
           <h2>Novedades</h2>

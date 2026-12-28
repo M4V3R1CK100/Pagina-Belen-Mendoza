@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNav();
   setupActiveLink();
   setupReel();
+  setupShowcase();
   setupServiceNav();
   setYear();
 });
@@ -129,6 +130,21 @@ function setupReel() {
   });
 
   go(0);
+}
+
+/* ---------- Casos de mejora del Inicio: elegir caso ---------- */
+function setupShowcase() {
+  const tabs = [...document.querySelectorAll(".showcase__tab")];
+  const pairs = [...document.querySelectorAll(".showcase__pair")];
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t, j) => {
+        t.classList.toggle("is-active", j === i);
+        t.setAttribute("aria-pressed", j === i);
+      });
+      pairs.forEach((p, j) => p.classList.toggle("is-active", j === i));
+    });
+  });
 }
 
 /* ---------- Barra de servicios: resaltar la sección visible ---------- */
