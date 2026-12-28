@@ -369,10 +369,18 @@ p  { margin: 0 0 1em; }
   background: var(--rose);
 }
 .profile__photo img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
-.profile h1 { font-size: clamp(2.8rem, 6vw, 5rem); max-width: 10ch; }
-.profile__lead { font-size: 1.15rem; }
+.profile h1 { font-size: clamp(2.5rem, 4.8vw, 4rem); max-width: 13ch; }
 .profile__text > p { max-width: 54ch; color: var(--ink-soft); }
-.profile .disciplines { margin: 28px 0 36px; }
+.profile__text > .profile__claim { max-width: 26ch; margin: 0 0 1.1em; font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.3; color: var(--caramel-deep); text-wrap: balance; }
+.profile__text .btn { margin-top: 14px; }
+
+/* Tres puntos destacados bajo la biografía, con el mismo lente de la página de servicios */
+.highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); list-style: none; margin: clamp(64px, 7vw, 96px) 0 0; padding: 0; }
+.highlight { display: flex; align-items: center; gap: 20px; font-size: 1.12rem; line-height: 1.4; }
+.highlight svg { width: 92px; height: 92px; flex-shrink: 0; color: var(--caramel); }
+.highlight span { text-wrap: balance; }
+.highlight__ring { fill: none; stroke: currentColor; stroke-width: 3; stroke-dasharray: 1 4.906; opacity: .7; }
+.highlight__glass { fill: var(--rose-tint); }
 
 /* Formación: sí es una secuencia, por eso lleva años */
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -676,6 +684,8 @@ p  { margin: 0 0 1em; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .logo img { height: 38px; }
+  .highlight { gap: 16px; font-size: 1.05rem; }
+  .highlight svg { width: 72px; height: 72px; }
   .nav__link { padding: 10px 9px; }
   .nav__link.is-active::after { left: 9px; right: 9px; }
 }
@@ -734,7 +744,8 @@ p  { margin: 0 0 1em; }
   .service__grid--reverse .service__media { order: 0; }
   .service__media,
   .about-band__photo { aspect-ratio: 4 / 3; }
-  .profile__photo { max-width: 420px; margin-right: 8%; }
+  .profile__photo { max-width: 420px; margin: 0 8% 32px 0; }
+  .highlights { grid-template-columns: minmax(0, 1fr); }
 
   .tiles { grid-template-columns: 1fr 1fr; }
   .handpieces__grid { grid-template-columns: minmax(0, 1fr); }
@@ -750,7 +761,7 @@ p  { margin: 0 0 1em; }
   .showcase__tab::after { display: none; }
   .showcase__tab.is-active { border-color: #E3B78C; }
   .showcase__cta { margin-top: 32px; }
-  .societies { grid-template-columns: 1fr 1fr; }
+  .societies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pubs { grid-template-columns: 1fr; }
   .service__media { aspect-ratio: 4 / 3; max-height: none; }
   .reel__stage { aspect-ratio: 4 / 3; }
@@ -766,7 +777,9 @@ p  { margin: 0 0 1em; }
 }
 
 @media (max-width: 600px) {
-  .society__mark { min-height: 110px; }
+  .society__mark { min-height: 110px; padding: 18px 16px; font-size: clamp(1.35rem, 6.6vw, 2rem); }
+  .society__body { padding: 16px 14px; }
+  .society__body h3 { font-size: clamp(.98rem, 4.5vw, 1.2rem); }
   .pubs-stats { gap: 24px; }
   .pub { padding: 22px; }
   .tiles { grid-template-columns: 1fr; }
