@@ -61,6 +61,7 @@
           { "@type": "MedicalProcedure", "name": "Tratamiento del acné" },
           { "@type": "MedicalProcedure", "name": "Tratamiento de manchas y melasma" },
           { "@type": "MedicalProcedure", "name": "Tratamientos con láser" },
+          { "@type": "MedicalProcedure", "name": "Peeling químico" },
           { "@type": "MedicalProcedure", "name": "Toxina botulínica" },
           { "@type": "MedicalProcedure", "name": "Ácido hialurónico" },
           { "@type": "MedicalProcedure", "name": "Tratamientos capilares y alopecia" },
@@ -115,12 +116,12 @@
               <svg class="nav__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
             </a>
             <ul class="submenu">
-              <li><a href="servicios#cirugias">Cirugías</a></li>
               <li><a href="servicios#clinica">Dermatología clínica</a></li>
-              <li><a href="servicios#laser">Láser</a></li>
               <li><a href="servicios#estetica">Estética facial</a></li>
+              <li><a href="servicios#laser">Láser</a></li>
+              <li><a href="servicios#peelings">Peelings químicos</a></li>
               <li><a href="servicios#capilares">Tratamientos capilares</a></li>
-              <li><a href="servicios#limpiezas">Limpiezas faciales</a></li>
+              <li><a href="servicios#cirugias">Cirugía de tumores de piel</a></li>
             </ul>
           </li>
           <li><a href="casos" class="nav__link" data-page="casos">Casos</a></li>
@@ -144,7 +145,7 @@
       <div class="container cover__content">
         <h1 class="cover__kicker">Dermatóloga en Manta</h1>
         <p class="cover__title">La piel, vista de cerca.</p>
-        <p class="cover__lead">Cirugía de tumores de piel, dermatología clínica, láser, estética facial y tratamientos capilares.</p>
+        <p class="cover__lead">Dermatología clínica, estética facial, láser, peelings químicos, tratamientos capilares y cirugía de tumores de piel.</p>
         <div class="cover__actions">
           <a class="btn btn--light" href="contacto" data-wa>
             <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -183,36 +184,79 @@
         </div>
 
         <div class="tiles">
-          <a class="tile" href="servicios#cirugias">
-            <img src="assets/img/cirugias.jpg" alt="" loading="lazy">
-            <span class="tile__body"><span class="tile__name">Cirugías</span><span class="tile__desc">Tumores de piel, lunares y quistes</span></span>
-          </a>
           <a class="tile" href="servicios#clinica">
             <img src="assets/img/clinica.jpg" alt="" loading="lazy">
             <span class="tile__body"><span class="tile__name">Dermatología clínica</span><span class="tile__desc">Acné, rosácea, dermatitis, manchas</span></span>
-          </a>
-          <a class="tile" href="servicios#laser">
-            <img src="assets/img/laser.png" alt="" loading="lazy">
-            <span class="tile__body"><span class="tile__name">Láser</span><span class="tile__desc">Manchas, cicatrices, rejuvenecimiento</span></span>
           </a>
           <a class="tile" href="servicios#estetica">
             <img src="assets/img/estetica.jpg" alt="" loading="lazy">
             <span class="tile__body"><span class="tile__name">Estética facial</span><span class="tile__desc">Toxina botulínica, rellenos, bioestimuladores</span></span>
           </a>
+          <a class="tile" href="servicios#laser">
+            <img src="assets/img/laser.png" alt="" loading="lazy">
+            <span class="tile__body"><span class="tile__name">Láser</span><span class="tile__desc">Acné, rosácea, melasma, rejuvenecimiento</span></span>
+          </a>
+          <a class="tile" href="servicios#peelings">
+            <img src="assets/img/limpiezas.jpg" alt="" loading="lazy">
+            <span class="tile__body"><span class="tile__name">Peelings químicos</span><span class="tile__desc">Manchas, marcas y textura</span></span>
+          </a>
           <a class="tile" href="servicios#capilares">
             <img src="assets/img/capilares.jpg" alt="" loading="lazy">
             <span class="tile__body"><span class="tile__name">Tratamientos capilares</span><span class="tile__desc">Caída del cabello y alopecia</span></span>
           </a>
-          <a class="tile" href="servicios#limpiezas">
-            <img src="assets/img/limpiezas.jpg" alt="" loading="lazy">
-            <span class="tile__body"><span class="tile__name">Limpiezas faciales</span><span class="tile__desc">Limpieza profunda según tu piel</span></span>
+          <a class="tile" href="servicios#cirugias">
+            <img src="assets/img/cirugias.jpg" alt="" loading="lazy">
+            <span class="tile__body"><span class="tile__name">Cirugía de tumores de piel</span><span class="tile__desc">Tumores, lunares, quistes y biopsias</span></span>
           </a>
         </div>
       </div>
     </section>
 
+    <!-- ================= CASOS DE MEJORA (selección; todos están en casos.html) ================= -->
+    <section class="section" id="casos">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Casos de mejora</h2>
+          <p>Resultados reales de pacientes de la Dra. Belén Mendoza, publicados con su autorización.</p>
+        </div>
+
+        <div class="cases cases--home">
+          <article class="case">
+            <div class="case__pair">
+              <figure><img src="assets/img/casos/caso-1-antes.jpg" alt="Acné, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
+              <figure><img src="assets/img/casos/caso-1-despues.jpg" alt="Acné, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
+            </div>
+            <div class="case__body">
+              <h3>Acné</h3>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case__pair">
+              <figure><img src="assets/img/casos/caso-4-antes.jpg" alt="Rosácea, antes del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Antes</figcaption></figure>
+              <figure><img src="assets/img/casos/caso-4-despues.jpg" alt="Rosácea, después del tratamiento" style="object-position: center 35%" loading="lazy"><figcaption>Después</figcaption></figure>
+            </div>
+            <div class="case__body">
+              <h3>Rosácea</h3>
+            </div>
+          </article>
+          <article class="case">
+            <div class="case__pair">
+              <figure><img src="assets/img/casos/caso-8-antes.jpg" alt="Melasma, antes del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Antes</figcaption></figure>
+              <figure><img src="assets/img/casos/caso-8-despues.jpg" alt="Melasma, después del tratamiento" style="object-position: center 40%" loading="lazy"><figcaption>Después</figcaption></figure>
+            </div>
+            <div class="case__body">
+              <h3>Melasma</h3>
+            </div>
+          </article>
+        </div>
+
+        <p class="note">Los resultados pueden variar de una persona a otra.</p>
+        <p class="center-link"><a class="btn btn--outline" href="casos">Ver todos los casos</a></p>
+      </div>
+    </section>
+
     <!-- ================= NOVEDADES (carrete) ================= -->
-    <section class="section news" id="noticias">
+    <section class="section section--tint news" id="noticias">
       <div class="container">
         <div class="section-intro">
           <h2>Novedades</h2>
@@ -286,12 +330,12 @@
       <div>
         <h4>Servicios</h4>
         <ul>
-          <li><a href="servicios#cirugias">Cirugías</a></li>
           <li><a href="servicios#clinica">Dermatología clínica</a></li>
-          <li><a href="servicios#laser">Láser</a></li>
           <li><a href="servicios#estetica">Estética facial</a></li>
+          <li><a href="servicios#laser">Láser</a></li>
+          <li><a href="servicios#peelings">Peelings químicos</a></li>
           <li><a href="servicios#capilares">Tratamientos capilares</a></li>
-          <li><a href="servicios#limpiezas">Limpiezas faciales</a></li>
+          <li><a href="servicios#cirugias">Cirugía de tumores de piel</a></li>
         </ul>
       </div>
       <div>

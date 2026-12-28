@@ -44,12 +44,12 @@
               <svg class="nav__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
             </a>
             <ul class="submenu">
-              <li><a href="servicios#cirugias">Cirugías</a></li>
               <li><a href="servicios#clinica">Dermatología clínica</a></li>
-              <li><a href="servicios#laser">Láser</a></li>
               <li><a href="servicios#estetica">Estética facial</a></li>
+              <li><a href="servicios#laser">Láser</a></li>
+              <li><a href="servicios#peelings">Peelings químicos</a></li>
               <li><a href="servicios#capilares">Tratamientos capilares</a></li>
-              <li><a href="servicios#limpiezas">Limpiezas faciales</a></li>
+              <li><a href="servicios#cirugias">Cirugía de tumores de piel</a></li>
             </ul>
           </li>
           <li><a href="casos" class="nav__link" data-page="casos">Casos</a></li>
@@ -75,46 +75,23 @@
     <!-- Barra de acceso rápido a cada servicio -->
     <nav class="service-nav" aria-label="Servicios">
       <ul>
-        <li><a href="#cirugias">Cirugías</a></li>
         <li><a href="#clinica">Dermatología clínica</a></li>
-        <li><a href="#laser">Láser</a></li>
         <li><a href="#estetica">Estética facial</a></li>
+        <li><a href="#laser">Láser</a></li>
+        <li><a href="#peelings">Peelings químicos</a></li>
         <li><a href="#capilares">Tratamientos capilares</a></li>
-        <li><a href="#limpiezas">Limpiezas faciales</a></li>
+        <li><a href="#cirugias">Cirugía de tumores de piel</a></li>
       </ul>
     </nav>
 
     <!-- Para agregar un servicio: copia una <section class="service"> completa,
          cambia el id y agrega el enlace en la barra de arriba, el submenú y el footer. -->
 
-    <!-- ================= CIRUGÍAS ================= -->
-    <section class="service service--dark" id="cirugias">
-      <div class="container service__grid">
-        <figure class="service__media">
-          <img src="assets/img/cirugias.jpg" alt="La Dra. Belén Mendoza realizando una cirugía dermatológica" width="960" height="1280" style="object-position: center 30%">
-        </figure>
-        <div class="service__text">
-          <p class="service__tag">Especialidad</p>
-          <h2>Cirugías</h2>
-          <p>Extirpación de tumores de piel benignos y malignos (carcinoma basocelular, carcinoma espinocelular, melanoma), lunares, quistes y lipomas. Cada pieza se estudia al microscopio para confirmar el diagnóstico.</p>
-          <ul class="treatments">
-            <li>Cirugía de tumores de piel</li>
-            <li>Extirpación de lunares</li>
-            <li>Quistes y lipomas</li>
-            <li>Biopsia de piel</li>
-            <li>Estudio dermatopatológico</li>
-            <li>Revisión de lunares con dermatoscopia</li>
-          </ul>
-          <a class="btn btn--light" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre una cirugía dermatológica.">Consultar por WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= CLÍNICA ================= -->
     <section class="service" id="clinica">
       <div class="container service__grid service__grid--reverse">
         <figure class="service__media">
-          <img src="assets/img/s-clinica.jpg" alt="Cuidado de la piel con acné" loading="lazy">
+          <img src="assets/img/s-clinica.jpg" alt="Cuidado de la piel con acné">
         </figure>
         <div class="service__text">
           <h2>Dermatología clínica</h2>
@@ -133,29 +110,9 @@
       </div>
     </section>
 
-    <!-- ================= LÁSER ================= -->
-    <section class="service service--tint" id="laser">
-      <div class="container service__grid">
-        <figure class="service__media">
-          <img src="assets/img/s-laser.jpg" alt="La Dra. Belén Mendoza realizando un tratamiento láser" loading="lazy">
-        </figure>
-        <div class="service__text">
-          <h2>Láser</h2>
-          <p>[Describir los equipos láser disponibles y para qué se usa cada uno.]</p>
-          <ul class="treatments">
-            <li>Manchas</li>
-            <li>Cicatrices de acné</li>
-            <li>Rejuvenecimiento</li>
-            <li>Lesiones vasculares</li>
-          </ul>
-          <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre tratamientos con láser.">Consultar por WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= ESTÉTICA ================= -->
-    <section class="service" id="estetica">
-      <div class="container service__grid service__grid--reverse">
+    <section class="service service--tint" id="estetica">
+      <div class="container service__grid">
         <figure class="service__media">
           <img src="assets/img/s-estetica.jpg" alt="Aplicación de toxina botulínica en la frente" loading="lazy">
         </figure>
@@ -166,17 +123,75 @@
             <li>Toxina botulínica</li>
             <li>Ácido hialurónico</li>
             <li>Bioestimuladores</li>
-            <li>Peelings químicos</li>
             <li>Mesoterapia</li>
+            <li id="limpiezas">Limpieza facial profunda</li>
           </ul>
           <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre estética facial.">Consultar por WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <!-- ================= CAPILARES ================= -->
-    <section class="service service--tint" id="capilares">
+    <!-- ================= LÁSER ================= -->
+    <section class="service" id="laser">
+      <div class="container service__grid service__grid--reverse">
+        <figure class="service__media">
+          <img src="assets/img/s-laser.jpg" alt="La Dra. Belén Mendoza realizando un tratamiento láser" loading="lazy">
+        </figure>
+        <div class="service__text">
+          <h2>Láser</h2>
+          <p>Tratamientos con Harmony XL PRO Special Edition, de Alma Lasers: un equipo que reúne distintas tecnologías de láser y luz pulsada. La puntera se elige según tu piel y la lesión a tratar.</p>
+          <ul class="treatments">
+            <li>Lesiones activas de acné</li>
+            <li>Cicatrices de acné</li>
+            <li>Rosácea</li>
+            <li>Lesiones vasculares</li>
+            <li>Melasma vascular y pigmentario</li>
+            <li>Manchas de sol</li>
+            <li>Rejuvenecimiento cutáneo</li>
+            <li>Calidad de piel</li>
+          </ul>
+          <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre tratamientos con láser.">Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <!-- Punteras del Harmony XL PRO: para quitar una, borra su <li> completo -->
+      <div class="container handpieces">
+        <h3>Punteras del Harmony XL PRO Special Edition</h3>
+        <ul class="handpieces__list">
+          <li><h4>ClearLift</h4><p class="handpieces__tech">Láser Nd:YAG Q-switched 1064 nm</p><p>Manchas, melasma, arrugas finas, rejuvenecimiento y borrado de tatuajes.</p></li>
+          <li><h4>ClearSkin PRO</h4><p class="handpieces__tech">Láser Er:Glass 1540 nm, no ablativo</p><p>Acné, cicatrices de acné y rejuvenecimiento de la piel.</p></li>
+          <li><h4>iPixel</h4><p class="handpieces__tech">Láser Er:YAG 2940 nm, fraccionado</p><p>Cicatrices, incluidas las de acné, arrugas finas, poros y textura.</p></li>
+          <li><h4>LP Nd:YAG</h4><p class="handpieces__tech">Láser de pulso largo 1064 nm</p><p>Lesiones vasculares profundas, venitas de las piernas y hongos en las uñas.</p></li>
+          <li><h4>Dye-VL PRO</h4><p class="handpieces__tech">Luz pulsada de banda estrecha</p><p>Lesiones vasculares, como venitas y rojeces, y manchas.</p></li>
+          <li><h4>Dye-SR</h4><p class="handpieces__tech">Luz pulsada 550–650 nm</p><p>Manchas superficiales, también en pieles más oscuras.</p></li>
+          <li><h4>NIR Face</h4><p class="handpieces__tech">Luz infrarroja cercana</p><p>Flacidez: calienta la dermis para estimular colágeno nuevo.</p></li>
+          <li><h4>SHR Speed</h4><p class="handpieces__tech">Luz pulsada en movimiento</p><p>Depilación.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PEELINGS ================= -->
+    <section class="service service--tint" id="peelings">
       <div class="container service__grid">
+        <figure class="service__media">
+          <img src="assets/img/s-limpiezas.jpg" alt="Tratamiento facial en consultorio" loading="lazy">
+        </figure>
+        <div class="service__text">
+          <h2>Peelings químicos</h2>
+          <p>Renovación controlada de las capas superficiales de la piel. El tipo de peeling y su profundidad se eligen en consulta, según tu piel y lo que se quiere tratar.</p>
+          <ul class="treatments">
+            <li>Manchas</li>
+            <li>Marcas de acné</li>
+            <li>Textura irregular</li>
+            <li>Luminosidad de la piel</li>
+          </ul>
+          <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre peelings químicos.">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPILARES ================= -->
+    <section class="service" id="capilares">
+      <div class="container service__grid service__grid--reverse">
         <figure class="service__media">
           <img src="assets/img/s-capilares.jpg" alt="Cabello caído en un peine" loading="lazy">
         </figure>
@@ -189,7 +204,6 @@
             <li>Alopecia areata</li>
             <li>Tricoscopia</li>
             <li>Mesoterapia capilar</li>
-            <li>Plasma rico en plaquetas</li>
             <li>Caspa y dermatitis seborreica</li>
           </ul>
           <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre tratamientos capilares.">Consultar por WhatsApp</a>
@@ -197,21 +211,25 @@
       </div>
     </section>
 
-    <!-- ================= LIMPIEZAS ================= -->
-    <section class="service" id="limpiezas">
-      <div class="container service__grid service__grid--reverse">
+    <!-- ================= CIRUGÍAS ================= -->
+    <section class="service service--dark" id="cirugias">
+      <div class="container service__grid">
         <figure class="service__media">
-          <img src="assets/img/s-limpiezas.jpg" alt="Limpieza facial en consultorio" loading="lazy">
+          <img src="assets/img/cirugias.jpg" alt="La Dra. Belén Mendoza realizando una cirugía dermatológica" width="960" height="1280" style="object-position: center 30%" loading="lazy">
         </figure>
         <div class="service__text">
-          <h2>Limpiezas faciales</h2>
-          <p>Limpiezas profundas según tu tipo de piel, hechas bajo supervisión dermatológica.</p>
+          <p class="service__tag">Especialidad</p>
+          <h2>Cirugía de tumores de piel</h2>
+          <p>Extirpación de tumores de piel benignos y malignos (carcinoma basocelular, carcinoma espinocelular, melanoma), lunares, quistes y lipomas. Cada pieza se estudia al microscopio para confirmar el diagnóstico.</p>
           <ul class="treatments">
-            <li>Limpieza profunda</li>
-            <li>Hidratación</li>
-            <li>Limpieza para piel con acné</li>
+            <li>Tumores benignos y malignos</li>
+            <li>Extirpación de lunares</li>
+            <li>Quistes y lipomas</li>
+            <li>Biopsia de piel</li>
+            <li>Estudio dermatopatológico</li>
+            <li>Revisión de lunares con dermatoscopia</li>
           </ul>
-          <a class="btn btn--primary" href="contacto" data-wa="Hola Dra. Belén, quisiera agendar una limpieza facial.">Consultar por WhatsApp</a>
+          <a class="btn btn--light" href="contacto" data-wa="Hola Dra. Belén, quisiera información sobre una cirugía dermatológica.">Consultar por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -241,12 +259,12 @@
       <div>
         <h4>Servicios</h4>
         <ul>
-          <li><a href="servicios#cirugias">Cirugías</a></li>
           <li><a href="servicios#clinica">Dermatología clínica</a></li>
-          <li><a href="servicios#laser">Láser</a></li>
           <li><a href="servicios#estetica">Estética facial</a></li>
+          <li><a href="servicios#laser">Láser</a></li>
+          <li><a href="servicios#peelings">Peelings químicos</a></li>
           <li><a href="servicios#capilares">Tratamientos capilares</a></li>
-          <li><a href="servicios#limpiezas">Limpiezas faciales</a></li>
+          <li><a href="servicios#cirugias">Cirugía de tumores de piel</a></li>
         </ul>
       </div>
       <div>

@@ -487,8 +487,17 @@ p  { margin: 0 0 1em; }
 .treatments li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .service--dark .treatments li { border-color: rgba(255, 255, 255, .16); }
 
+/* Punteras del equipo láser */
+.handpieces { margin-top: clamp(40px, 5vw, 64px); }
+.handpieces__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; list-style: none; margin: 24px 0 0; padding: 0; }
+.handpieces__list li { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+.handpieces__list h4 { margin: 0; font-size: 1.05rem; font-weight: 500; }
+.handpieces__list p { margin: 6px 0 0; font-size: .95rem; color: var(--ink-soft); }
+.handpieces__list .handpieces__tech { margin-top: 0; font-size: .88rem; color: var(--caramel-deep); }
+
 /* ---------- Página Casos ---------- */
 .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cases--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .case { background: var(--surface); }
 .case[hidden] { display: none; }
 
@@ -509,8 +518,7 @@ p  { margin: 0 0 1em; }
 
 .case__body { padding: 20px 24px 24px; }
 .case__tag { margin: 0 0 6px; font-size: .85rem; color: var(--caramel-deep); }
-.case__body h3 { font-size: 1.4rem; margin-bottom: 6px; }
-.case__body p:last-child { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+.case__body h3 { font-size: 1.4rem; margin: 0; }
 
 .note { text-align: center; font-size: .9rem; color: var(--ink-soft); margin-top: 40px; }
 
@@ -642,6 +650,8 @@ p  { margin: 0 0 1em; }
   .profile__photo { max-width: 420px; margin-right: 8%; }
 
   .tiles { grid-template-columns: 1fr 1fr; }
+  .handpieces__list { grid-template-columns: 1fr 1fr; }
+  .cases--home { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
   .societies { grid-template-columns: 1fr 1fr; }
   .pubs { grid-template-columns: 1fr; }
   .service__media { aspect-ratio: 4 / 3; max-height: none; }
@@ -668,7 +678,8 @@ p  { margin: 0 0 1em; }
   .cover__media::after { background: linear-gradient(0deg, rgba(46, 36, 33, .9) 0%, rgba(46, 36, 33, .55) 60%, rgba(46, 36, 33, .25) 100%); }
   .logo img { height: 34px; }
   body { font-size: 16px; }
-  .treatments { grid-template-columns: 1fr; }
+  .treatments,
+  .handpieces__list { grid-template-columns: 1fr; }
   .creds div { grid-template-columns: 1fr; gap: 2px; }
   .footer-grid { grid-template-columns: 1fr; }
   .cases { grid-template-columns: 1fr; }
