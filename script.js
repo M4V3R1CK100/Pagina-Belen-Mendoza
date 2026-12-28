@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupActiveLink();
   setupReel();
   setupShowcase();
+  setupReveal();
   setupServiceNav();
   setYear();
 });
@@ -144,6 +145,32 @@ function setupShowcase() {
       });
       pairs.forEach((p, j) => p.classList.toggle("is-active", j === i));
     });
+  });
+}
+
+/* ---------- Servicios: los elementos aparecen al bajar ----------
+   Los que entran a la vez en pantalla salen uno tras otro. */
+function setupReveal() {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const targets = document.querySelectorAll(
+    ".service__media, .service__text > :not(.treatments), .treatments li, .handpieces > h3, .handpieces__group, .handpiece, .tile"
+  );
+
+  // pathLength = 1 permite "dibujar" cualquier trazo con la misma animación
+  document.querySelectorAll('.handpiece__lens g[fill="none"] > *').forEach((el) => el.setAttribute("pathLength", 1));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+      entry.target.style.setProperty("--delay", `${Math.min(i * 0.08, 0.8)}s`);
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+
+  targets.forEach((el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
   });
 }
 

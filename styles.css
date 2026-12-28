@@ -504,10 +504,35 @@ p  { margin: 0 0 1em; }
 .handpieces__list--laser .handpiece__lens { color: #E3B78C; }
 .handpieces__list--laser .handpiece__glass { fill: rgba(227, 183, 140, .14); }
 .handpieces__list--laser .handpiece__tech { color: var(--rose); }
-.handpieces__list--luz .handpiece { background: var(--rose-tint); }
+/* La única de luz pulsada ocupa todo el ancho, en horizontal */
+.handpieces__list--luz { grid-template-columns: minmax(0, 1fr); }
+.handpieces__list--luz .handpiece { flex-direction: row; align-items: center; background: var(--rose-tint); }
 .handpieces__list--luz .handpiece__lens { color: var(--caramel); }
 .handpieces__list--luz .handpiece__glass { fill: #fff; }
 .handpieces__list--luz .handpiece__tech { color: var(--ink-soft); }
+
+/* ---------- Aparición al bajar (script.js: setupReveal) ----------
+   .reveal solo la pone el script: sin JavaScript o con movimiento reducido todo se ve normal. */
+.reveal { opacity: 0; }
+.reveal.is-in { opacity: 1; animation: rise .8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) both; }
+.service__media.reveal.is-in { animation: wipe 1.2s cubic-bezier(.65, 0, .2, 1) both; }
+@keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* El lente de cada puntera se dibuja al aparecer y su escala gira despacio */
+.reveal .handpiece__scale { transform-origin: 50px 50px; animation: lens-turn 50s linear infinite; }
+.reveal.is-in .handpiece__lens [pathLength] { stroke-dasharray: 1; animation: lens-draw 1.8s ease-out calc(var(--delay, 0s) + .35s) both; }
+.reveal.is-in .handpiece__lens g[fill="currentColor"] > * { transform-box: fill-box; transform-origin: center; animation: lens-dot .7s cubic-bezier(.3, 1.4, .5, 1) calc(var(--delay, 0s) + .6s) both; }
+.reveal.is-in .handpiece__lens g[fill="currentColor"] > :nth-child(even) { animation-delay: calc(var(--delay, 0s) + .9s); }
+@keyframes lens-turn { to { transform: rotate(360deg); } }
+@keyframes lens-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lens-dot { from { transform: scale(0); } }
+/* Las fotos de servicios se desplazan un poco dentro de su marco al hacer scroll */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .service__media img { animation: photo-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes photo-drift { from { transform: scale(1.16) translateY(-6%); } to { transform: scale(1.16) translateY(6%); } }
+@media print { .reveal { opacity: 1; } }
 
 /* ---------- Casos de mejora en el Inicio: vitrina ---------- */
 .showcase { background: var(--cacao); color: #fff; padding: clamp(60px, 8vw, 108px) 0; }
@@ -652,7 +677,7 @@ p  { margin: 0 0 1em; }
 }
 
 @media (max-width: 1100px) {
-  .handpieces__list { grid-template-columns: 1fr 1fr; }
+  .handpieces__list--laser { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 1024px) {
@@ -745,7 +770,7 @@ p  { margin: 0 0 1em; }
   .logo img { height: 34px; }
   body { font-size: 16px; }
   .treatments,
-  .handpieces__list { grid-template-columns: 1fr; }
+  .handpieces__list--laser { grid-template-columns: 1fr; }
   .handpiece { flex-direction: row; gap: 18px; padding: 22px 20px; }
   .handpiece__lens { width: 84px; height: 84px; }
   .handpiece h5 { font-size: 1.5rem; margin-bottom: 6px; }
